@@ -1,0 +1,55 @@
+<Window x:Class="OpenFace.NET.WPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="OpenFace.NET Demo" Height="600" Width="900"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="300"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Image Display Area -->
+        <Border Grid.Column="0" BorderBrush="Gray" BorderThickness="1" Margin="0,0,10,0">
+            <Grid>
+                <Image x:Name="ImageDisplay" Stretch="Uniform" />
+                <TextBlock x:Name="StatusText"
+                           Text="Load an image to begin"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           FontSize="16"
+                           Foreground="Gray"/>
+            </Grid>
+        </Border>
+
+        <!-- Control Panel -->
+        <StackPanel Grid.Column="1">
+            <TextBlock Text="OpenFace.NET Demo" FontSize="20" FontWeight="Bold" Margin="0,0,0,20"/>
+
+            <!-- Image Selection -->
+            <Button x:Name="LoadImageButton" Content="Load Image" Click="LoadImageButton_Click" Height="35" Margin="0,0,0,10"/>
+            <Button x:Name="DetectButton" Content="Detect Faces" Click="DetectButton_Click" Height="35" Margin="0,0,0,10" IsEnabled="False"/>
+            <Button x:Name="RecognizeButton" Content="Recognize Face" Click="RecognizeButton_Click" Height="35" Margin="0,0,0,10" IsEnabled="False"/>
+
+            <Separator Margin="0,10"/>
+
+            <!-- Results -->
+            <TextBlock Text="Detection Results:" FontWeight="Bold" Margin="0,10,0,5"/>
+            <TextBlock x:Name="DetectionResults" TextWrapping="Wrap" Margin="0,0,0,10"/>
+
+            <TextBlock Text="Recognition Results:" FontWeight="Bold" Margin="0,10,0,5"/>
+            <TextBlock x:Name="RecognitionResults" TextWrapping="Wrap" Margin="0,0,0,10"/>
+
+            <Separator Margin="0,10"/>
+
+            <!-- Info -->
+            <TextBlock x:Name="InfoText" TextWrapping="Wrap" Foreground="Gray" FontSize="11">
+                This demo requires ONNX model files.
+                Models will be downloaded on first use.
+            </TextBlock>
+        </StackPanel>
+    </Grid>
+</Window>
